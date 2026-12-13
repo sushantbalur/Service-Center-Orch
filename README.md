@@ -23,11 +23,13 @@ Service-Center-Orch/
     │       ├── <BlueprintID>-Revision<N>.pdf         # saved on approval
     │       └── import-result<N>.md        # one per import run
     └── Sprints/
-        ├── Pre-Sprint/
+        ├── Pre-Sprint/                    # same structure as Sprint<N>
         │   ├── User Stories.md            # stories for open review findings (written by pega-blueprint-review)
-        │   └── TestCases/                 # test cases for the pre-sprint stories
+        │   ├── TestCases.md               # all test cases for the pre-sprint stories
+        │   └── UIFrames/
         └── Sprint<N>/                     # every sprint folder has this structure
-            ├── TestCases/                 # test cases for the sprint's stories
+            ├── User Stories.md            # all user stories of the sprint
+            ├── TestCases.md               # all test cases of the sprint, grouped by story
             └── UIFrames/                  # UI frames / wireframes for the sprint
 ```
 
@@ -39,5 +41,6 @@ Service-Center-Orch/
 ## Conventions
 - Never commit directly to `main`; every change goes through a PR.
 - Revision folders are written by the skills in a locked format; do not edit them by hand.
-- New sprint folders are created as `Sprint<N>/` with empty `TestCases/` and `UIFrames/` (each holds a `.gitkeep` until real files are added).
+- New sprint folders are created as `Sprint<N>/` with an empty `UIFrames/` (holding a `.gitkeep` until real files are added). `User Stories.md` and `TestCases.md` are added when the sprint's first stories and test cases are written.
+- One test case document per sprint: `TestCases.md` holds every test case of the sprint, one section per story (summary table, then each test case with numbered steps and expected results, then a run log). Test case IDs are `TC-<story number>-<nn>`.
 - Temporary files (`.playwright-tmp/`, `.work/`) are git-ignored and never committed.
