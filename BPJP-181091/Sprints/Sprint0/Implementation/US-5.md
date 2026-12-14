@@ -30,8 +30,8 @@ None.
 - Nothing was built or removed: the story is a scope decision ("Won't this release unless the business confirms"), and the agreed position is to keep both items.
 
 ## Open items
-- **Business decision needed:** the product owner records keep or remove for the Application Control Agent persona and for Summarize Findings (including AI licensing). If an item is removed, a follow-up story removes it from the application.
-- **Persona not found:** check whether the Application Control Agent persona exists in the application under another name. If the decision is "keep", it may have to be added.
+- **Add the Application Control Agent persona:** the decision is to keep it, but no persona with that name exists in the application yet. Add it, with its access group and portal, in a follow-up story, or confirm that it exists under another name.
+- **Summarize Findings licensing:** the step is kept, so confirm that the GenAI licence covers it in every environment.
 
 ## PegaUnit tests
 None exist (`run-pegaunits` for Sprint0-All: 0 passed, 0 failed).
