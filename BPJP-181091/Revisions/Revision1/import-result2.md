@@ -60,6 +60,6 @@
 - Same settings as run 1: Customize build with both case types, all 14 data objects and all 4 personas set to "From Blueprint"; organisation AxLube (class layers AxLu-SCOrch-Work, AxLu-SCOrch-Data).
 - Wizard result: "Your Blueprint has been successfully built." Objects built in branch BP-51: 2 case types, 8 data objects, 5 personas, 4 channels. The wizard counts 8 data objects; the other selected objects were presumably built as embedded objects. Check this in App Studio.
 - The rules were built into branch BP-51; merge the branch in App Studio when ready.
-- Follow-up in App Studio: Pre-Sprint stories US-1 to US-8, including re-parenting Customer and Contact to Data-Party-Person (US-7, US-8).
+- Follow-up in App Studio: Sprint0 stories US-1 to US-8, including re-parenting Customer and Contact to Data-Party-Person (US-7, US-8).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
