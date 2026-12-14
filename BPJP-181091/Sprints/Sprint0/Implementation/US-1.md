@@ -36,3 +36,17 @@ None exist (`run-pegaunits` for Sprint0-All: 0 passed, 0 failed).
 
 ## Testing
 Manual test cases are not run by this skill. Run the US-1 test cases in [TestCases.md](../TestCases.md) after the branch is merged.
+
+## Defect fix (2026-12-14): Create stage not shown, intake incomplete
+**Cause:** the Create stage flow `CreateForm_Default` went straight from Start to End with no step, so the Create view (required Vehicle and Customer) was never shown. Cases went into Vehicle Intake with no VIN or Customer, and Fetch Manufacturer Data had nothing to look up. Separately, `VehicleIntake_Flow` was still in draft mode.
+
+| Rule | Branch key | Change |
+|---|---|---|
+| Flow CreateForm_Default | `#20261214T142401.262 GMT` | Added the "Create" step (flow action `Create`, Create view): Start → Create → End |
+| Flow VehicleIntake_Flow | `#20261214T110022.494 GMT` | Draft mode off; blank parameter holder on Fetch Manufacturer Data filled in |
+
+**Checked with test case C-191029 (through the DX API):**
+- Create showed Vehicle and Customer, both required.
+- Submitted with VIN WBADT43452G297186 and Customer CUS-847291 → Vehicle Intake → Capture Customer Complaints.
+- Fetch Manufacturer Data loaded the full Vehicle (Camry, 2019) and Customer (`pyFullName`, `pyEmail1`, `pyTIN`, `pyHomeStreet` filled) → Vehicle Assessment.
+- Observation: `pyPhoneNumber` is empty for the Customer test data; the source column holds no phone numbers.
