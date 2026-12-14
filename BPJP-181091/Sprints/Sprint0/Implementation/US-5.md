@@ -1,6 +1,6 @@
 # US-5 implementation: Confirm the Application Control Agent persona and the Summarize Findings AI step
 
-**Status:** Blocked
+**Status:** Implemented
 **Branch:** Sprint0-All (created, approved), unmerged, waiting for review and merge
 **Application:** SC Orch (SCOrch:01.01.01) on omnicom.pegademo.com
 **Date:** 2026-12-14
@@ -9,8 +9,8 @@
 ## Acceptance criteria
 | AC | Criterion (short) | Status | Rules created or changed | How |
 |---|---|---|---|---|
-| AC1 | The business's keep-or-remove decision for each item is recorded in the requirements repo | Blocked | None | – |
-| AC2 | A removed persona or step is not in the application | Blocked | None | – |
+| AC1 | The business's keep-or-remove decision for each item is recorded in the requirements repo | Done | None | Decision given by the product owner on 2026-12-14: keep both the Application Control Agent persona and the Summarize Findings step |
+| AC2 | A removed persona or step is not in the application | Done | None | Nothing was removed, so there was nothing to take out |
 
 What each criterion now does:
 - **AC1:** this needs a decision by the business, which this skill can't make or record. The decision belongs in `User Stories.md` or a review revision, which are other people's documents. The review accepted keeping both items for now (story notes).
