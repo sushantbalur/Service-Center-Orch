@@ -52,7 +52,7 @@ Open by severity: Critical 0 · High 2 · Medium 1 · Low 0
 | `change-log.md` | Every change made in the Blueprint |
 | `review-status.json` | Approval and open findings (read by pega-blueprint-import) |
 | `summary.md` | This file |
-| [`Sprints/Pre-Sprint/User Stories.md`](../../Sprints/Pre-Sprint/User%20Stories.md) | 6 user stories (US-1 to US-6) for open findings |
+| [`Sprints/Sprint0/User Stories.md`](../../Sprints/Sprint0/User%20Stories.md) | 6 user stories (US-1 to US-6) for open findings |
 
 Transient working files (blueprint snapshot, raw page text, screenshots) were removed after the review and are not committed.
 

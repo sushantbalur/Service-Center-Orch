@@ -58,7 +58,7 @@
 
 ## Notes
 - The first upload at 13:22 was lost when the App Studio session expired during the data model analysis. The file was uploaded again at 14:59 after the user signed in again.
-- Customize build: both case types, all 14 data objects and all 4 personas were set to "From Blueprint". The user chose to build Customer, Contact and Manufacturer and re-parent Customer and Contact to Data-Party-Person afterwards (stories US-7 and US-8 in the Pre-Sprint user stories).
+- Customize build: both case types, all 14 data objects and all 4 personas were set to "From Blueprint". The user chose to build Customer, Contact and Manufacturer and re-parent Customer and Contact to Data-Party-Person afterwards (stories US-7 and US-8 in the Sprint0 user stories).
 - Review step showed 5 decision table warnings with "Invalid value: Any": Confirm Service Outcome (Payment completion status), Assess Repair Scope (Repair type), Verify Repair Completion (Customer approval status), Identify Repair Gap (Repair type), Recheck Repair Details (Customer approval status).
 - Both Create attempts failed with the alert "There was a problem while creating default portals." The wizard returned to the Review step; the first attempt reported 13 rules created before it stopped.
 - After both attempts, a search finds no SCOrch application, access group or AxLube-SCOrch classes. Check the environment for partial rules (for example the AxLube and SCOrch rulesets) before retrying.

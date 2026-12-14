@@ -23,20 +23,21 @@ Service-Center-Orch/
     │       ├── <BlueprintID>-Revision<N>.pdf         # saved on approval
     │       └── import-result<N>.md        # one per import run
     └── Sprints/
-        ├── Pre-Sprint/                    # same structure as Sprint<N>
+        ├── Sprint0/                       # first sprint; same structure as Sprint<N>
         │   ├── User Stories.md            # stories for open review findings (written by pega-blueprint-review)
-        │   ├── TestCases.md               # all test cases for the pre-sprint stories
+        │   ├── TestCases.md               # all test cases for the Sprint0 stories
         │   └── UIFrames/
         └── Sprint<N>/                     # every sprint folder has this structure
             ├── User Stories.md            # all user stories of the sprint
             ├── TestCases.md               # all test cases of the sprint, grouped by story
-            └── UIFrames/                  # UI frames / wireframes for the sprint
+            ├── UIFrames/                  # UI frames / wireframes for the sprint
+            └── Implementation/            # US-<n>.md per implemented story (written by pega-implement-userStory)
 ```
 
 ## Current content
 | Blueprint | Application | Latest revision | Sprints |
 |---|---|---|---|
-| BPJP-181091 | Car Service Center Management | Revision1 | Pre-Sprint, Sprint1 |
+| BPJP-181091 | Car Service Center Management | Revision1 | Sprint0, Sprint1 |
 
 ## Conventions
 - Never commit directly to `main`; every change goes through a PR.

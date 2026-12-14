@@ -1,4 +1,4 @@
-# Pre-Sprint user stories: BPJP-181091 Car Service Center Management
+# Sprint0 user stories: BPJP-181091 Car Service Center Management
 
 - Source review: Revision1 ([analysis](../../Revisions/Revision1/analysis.md), [change log](../../Revisions/Revision1/change-log.md), [traceability](../../Revisions/Revision1/traceability.md))
 - Review date: 2026-12-09 (approved for import)
