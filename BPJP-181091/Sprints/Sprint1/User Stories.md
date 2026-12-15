@@ -12,15 +12,14 @@ Sprint0 built the Car Service flow, the SLAs, the manufacturer connectors and th
 | US-2 | Manufacturer Vehicle REST service (POST, VIN in, vehicle details out) | Must | Integration | US-3 endpoint gap |
 | US-3 | Connect Fetch Manufacturer Data to the local manufacturer service | Must | Integration | US-1 AC3, US-3 AC1 and AC3 |
 | US-4 | Manufacturer Service Record REST service, with a switch to force failures | Must | Integration | US-3 AC2, US-4 AC1 to AC3 |
-| US-5 | Test operators and access groups for every persona | Must | Security | US-2 "no supervisors", US-4 AC2 |
+| US-5 | Operators and access groups for every persona | Must | Security | US-2 "no supervisors", US-4 AC2 |
 | US-6 | Show Vehicle and Customer on the intake screens and the case summary | Should | Views | US-1 defect follow-up |
 | US-7 | Add Contact to the Car Service Create view | Should | Views | US-8 AC3 |
 | US-8 | Finish the Customer field clean-up after the re-parenting | Should | Data model | US-7 open items, tax ID fix |
 | US-9 | Supervisor access to the Overdue Vehicles report | Should | Reporting | US-2 AC2 |
 | US-10 | Settle the open flow behaviours: draft mode, retry counter and reminder interval | Should | Case type | US-2 AC1, US-4 open items |
-| US-11 | End-to-end test data and a test run guide | Must | Testing | All |
 
-**Dependencies:** US-2 needs US-1. US-3 needs US-2. US-4 needs US-3 (same service package and authentication). US-9 needs US-5. US-11 needs US-1 to US-10.
+**Dependencies:** US-2 needs US-1. US-3 needs US-2. US-4 needs US-3 (same service package and authentication). US-9 needs US-5.
 
 ---
 
@@ -116,11 +115,11 @@ Sprint0 built the Car Service flow, the SLAs, the manufacturer connectors and th
 4. **Given** the service is called, **when** it answers, **then** its status values are exactly the ones the application expects (Confirmed or Failed). This closes the Sprint0 "status vocabulary" open item.
 5. **Given** a stored record, **when** a tester opens it, **then** it shows the case ID, VIN, the date and time, and the fields that `ManufacturerServiceRecord_Request` sent.
 
-**Notes:** The Service Record fields that have no source yet (Service Tasks Performed, Repair Orders Summary, Road Test Passed, Complaints Resolved; BRD gap G-7) can be sent empty in this sprint. Name them in the test guide (US-11).
+**Notes:** The Service Record fields that have no source yet (Service Tasks Performed, Repair Orders Summary, Road Test Passed, Complaints Resolved; BRD gap G-7) can be sent empty in this sprint.
 
 ---
 
-### US-5: Test operators and access groups for every persona
+### US-5: Operators and access groups for every persona
 **User story:** As a tester, I want one test operator for each persona, so that every assignment, notification and escalation reaches a real user.
 
 **Priority:** Must.
@@ -136,7 +135,6 @@ Sprint0 built the Car Service flow, the SLAs, the manufacturer connectors and th
 1. **Given** each persona, **when** its test operator signs in, **then** they get the persona's portal and see the work queues their assignments go to.
 2. **Given** a case that reaches an SLA deadline (Sprint0 US-2) or Service Exceptions (Sprint0 US-4), **when** the escalation runs, **then** the Supervisor test operator gets the notification and the assignment.
 3. **Given** the Application Control Agent persona, **when** it is added, **then** it has its access group and portal, and Summarize Findings is available to it as the Sprint0 US-5 decision says.
-4. **Given** the test operators, **when** they are listed in the test guide (US-11), **then** the guide gives their user IDs and roles. Passwords are handed over outside the repo.
 
 ---
 
@@ -228,29 +226,3 @@ Sprint0 built the Car Service flow, the SLAs, the manufacturer connectors and th
 4. **Given** the retry limit setting, **when** it is set to 10 or more, **then** the retry check still compares numbers correctly. This is the Sprint0 US-4 type open item.
 
 **Decisions needed:** counter reset, and the reminder mechanism (AC2 and AC3).
-
----
-
-### US-11: End-to-end test data and a test run guide
-**User story:** As a tester, I want seeded data and a written guide for the full Car Service journey, so that Sprint0 and Sprint1 can be tested end to end in one instance.
-
-**Priority:** Must.
-
-**Source:** User request (2026-12-14): Sprint0 isn't testable on its own.
-
-**Pega context:**
-- The manufacturer tables (US-1 and US-4), and the application's Vehicle, Customer and Contact data.
-- The test operators (US-5) and the manufacturer test switch (US-4).
-
-**Acceptance criteria:**
-1. **Given** a freshly deployed branch, **when** the seed step runs (data import or a data transform), **then** the vehicles, customers, contacts and manufacturer records the guide needs exist, and running it again creates no duplicates.
-2. **Given** the guide, **when** a tester follows it, **then** they can run these scenarios end to end without developer help:
-   - (a) happy path: Create → Vehicle Intake with manufacturer data → Assessment → Repair Order → Road Test → Invoice and Payment → Post Service Record Confirmed → Resolved;
-   - (b) unknown VIN at intake;
-   - (c) sync fails, then succeeds before the retry limit;
-   - (d) sync fails until the limit → Service Exceptions → Supervisor;
-   - (e) SLA goal and deadline escalation, with a shortened SLA or a documented way to fast-forward.
-3. **Given** each scenario, **when** the guide lists it, **then** it names the test operator, the input data, the switch setting and the expected result, and links to the Sprint0 and Sprint1 story and AC it proves.
-4. **Given** the stand-in manufacturer, **when** the guide describes it, **then** it says how to repoint the BaseURL and authentication to a real manufacturer later, and which rules to remove.
-
-**Notes:** The guide is `Sprints/Sprint1/E2E-Test-Guide.md`. Test case design in `TestCases.md` stays with the test team. No PegaUnit tests are created without the team's agreement.
