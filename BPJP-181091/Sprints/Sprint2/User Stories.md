@@ -41,7 +41,6 @@ Create view is a plain two-column form: Vehicle (VIN), Customer and an optional 
 7. **Given** a keyboard or screen-reader user, **when** they use the screen, **then** every control is reachable by keyboard, with a visible focus state and an accessible label (including the VIN cards and contact chips), and text and controls meet WCAG 2.1 AA contrast.
 
 **Notes:**
-- In the frame, the contact chips show customer names (Hiroshi Tanaka, Yuki Yamamoto and others). The build lists the chosen customer's contacts, as in Sprint1 US-7, not customers.
 - The minimise button and the car illustration look decorative; confirm in refinement whether minimise is needed.
 - Colours (purple gradient, green progress) come from the frame. If they clash with the application theme, align them with the theme.
 - The frame shows five vehicles, the current sample data. The VIN list must work with a larger table, for example by filtering on the server or showing only the top matches.
