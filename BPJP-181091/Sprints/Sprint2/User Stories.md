@@ -1,16 +1,16 @@
 # Sprint2 user stories: BPJP-181091 Car Service Center Management
 
-- Source: the Sprint2 UI frame [`UIFrames/Create Screen.png`](UIFrames/Create%20Screen.png) and the Sprint1 implementation logs (`../Sprint1/Implementation/US-1.md`, `US-7.md`)
+- Source: the Sprint2 UI frame [`UIFrames/Create Screen.png`](UIFrames/Create%20Screen.png) and the Sprint1 implementation logs
 - Written: 2026-12-16
 - Goal: revamp the Create stage of the Car Service case so a Service Representative is guided through picking the vehicle, customer and contact
 
-Sprint1 left the Create view as a plain two-column form: Vehicle (VIN), Customer and an optional Contact. Sprint2 covers the Create stage only. It replaces that form with the guided screen in the UI frame, without changing the data model or the creation rules.
+Create view is a plain two-column form: Vehicle (VIN), Customer and an optional Contact. Sprint2 covers the Create stage only. It replaces that form with the guided screen in the UI frame, without changing the data model or the creation rules.
 
 | Story ID | Title | Priority | Area | Builds on |
 |---|---|---|---|---|
 | US-1 | Revamp the Car Service Create screen to the Sprint2 UI frame | Must | Views / UX | Sprint1 US-1, US-7 |
 
-**Dependencies:** Sprint1 branch `Sprint1-All` must be merged first, for the Contact field and the `D_CustomerContactList` data page (Sprint1 US-7).
+**Dependencies:** The `D_CustomerContactList` .
 
 ---
 
@@ -25,7 +25,7 @@ Sprint1 left the Create view as a plain two-column form: Vehicle (VIN), Customer
 - Car Service (`AxLu-SCOrch-Work-CarService`) › Create stage › view `Create` and flow action `Create`.
 - Data sources stay the same: `D_VehicleList` (VIN), `D_CustomerList`, and `D_CustomerContactList[CustomerID]` (the chosen customer's contacts).
 - Keep the existing rules: validation `ValidateVehicleAndCustomer` and post-processing `DefaultContactFromCustomer` (empty Contact → the customer's primary contact).
-- Standard Constellation form templates can't produce the two-panel layout, the progress ring, the VIN card list or the contact chips. Build these as a Constellation DX custom component (for example a custom form template for the Create view) in the DX component repository. Keep the case data model and rules unchanged: the component reads and writes `.Vehicle`, `.Customer` and `.Contact` only.
+- Standard Constellation form templates can't produce the two-panel layout, the progress ring, the VIN card list or the contact chips. Keep the case data model and rules unchanged: the component reads and writes `.Vehicle`, `.Customer` and `.Contact` only.
 
 **Layout from the frame:**
 - **Left panel:** a "New request" status chip, the title "Create Car Service", the help text "Pick the vehicle by VIN, then link the customer and a contact person.", a progress ring ("n of 2 required fields done"), a checklist (1 Vehicle, 2 Customer, 3 Contact · Optional) and a car illustration.
