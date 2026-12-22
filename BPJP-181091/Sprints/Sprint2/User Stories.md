@@ -10,6 +10,7 @@ Create view is a plain two-column form: Vehicle (VIN), Customer and an optional 
 |---|---|---|---|---|
 | US-1 | Revamp the Car Service Create screen to the Sprint2 UI frame | Must | Views / UX | Sprint1 US-1, US-7 |
 | US-2 | Offer "Denting and Painting" in the Vehicle Intake service task list | Should | Data / reference data | Sprint0 Vehicle Intake |
+| US-3 | Change the Create screen title to "Spa your car" | Should | Views / UX | Sprint2 US-1 |
 
 **Dependencies:** The `D_CustomerContactList` .
 
@@ -70,4 +71,26 @@ Create view is a plain two-column form: Vehicle (VIN), Customer and an optional 
 **Notes:**
 - The service charge and estimated duration for denting and painting aren't defined. Confirm them with the business in refinement; until then they follow the other records' defaults (0).
 - Out of scope: pricing rules, and assigning body-work tasks to a specialist technician.
+
+---
+
+### US-3: Change the Create screen title to "Spa your car"
+**User story:** As a Service Representative, I want the Create screen's left panel to say "Spa your car", so that the screen matches the service center's brand voice.
+
+**Priority:** Should.
+
+**Source:** Business request (2026-12-22). It changes the left-panel title in the Sprint2 UI frame [`UIFrames/Create Screen.png`](UIFrames/Create%20Screen.png), which shows "Create Car Service".
+
+**Pega context:**
+- Car Service (`AxLu-SCOrch-Work-CarService`) › Create stage › view `Create`, as revamped in Sprint2 US-1 (left panel title).
+- The text should come from a field value or localisation entry, not be hard-coded, so it can be changed or translated later.
+
+**Acceptance criteria:**
+1. **Given** a Service Representative starts a Car Service, **when** the Create screen opens, **then** the left panel title reads "Spa your car" (exactly this text and capitalisation, with no leading or trailing spaces) in place of "Create Car Service".
+2. **Given** the new title, **when** the screen is shown, **then** everything else in the left panel stays as in the UI frame: the "New request" chip, the help text, the progress ring, the checklist and the illustration.
+3. **Given** a screen reader, **when** it reads the Create screen, **then** the title is announced as "Spa your car", and the screen's heading uses the same text.
+
+**Notes:**
+- This story depends on US-1 (the revamped Create screen). If US-1 is built after this story, build the new title into it there.
+- Only the left-panel title changes. The case type name "Car Service", the breadcrumb, the **Create service** button and the case labels elsewhere stay the same unless the business asks otherwise.
 
