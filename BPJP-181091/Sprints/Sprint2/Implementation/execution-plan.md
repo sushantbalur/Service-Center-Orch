@@ -61,3 +61,39 @@ Rerun (2026-12-16): the `Areteans_SushLib` components now resolve in a SCOrch-sc
 The first `TaskType` update attempt was denied by the Pega authoring permission gate because no interactive user approval response was available. In the interactive retry, the `TaskType` prompt list was updated on `Sprint2-All` and read back with six values, including `Denting and Painting`. In App Studio, the local `AxLu-SCOrch-Data-ServiceTask` record was added with description `Repair dents and repaint damaged body panels`, TaskType `Denting and Painting`, TaskStatus `Requested`, ServiceCharge `0`, and EstimatedDuration `0`. `D_ServiceTaskList` readback returned six records, including the new record (pyGUID `9a7ea654-48df-4097-a4db-e951dfa2c8ba`).
 
 Deployment packaging was verified from the existing `SCOrch 01.01.01` Product rule: `pyIncludeDataTableInstances=true` for the included application, so local data table instances are included without a Product rule change. AC1, AC2 and AC4 were verified from data-page and rule readbacks. For AC3, a focused Work Portal smoke test created case `C-194074`, selected Denting and Painting in Capture Customer Complaints, submitted, and verified the task on the case's Service tasks tab; the case advanced to Record Inspection Findings. The documented US-2 test cases remain for the team's test cycle after merge. See [US-2](US-2.md).
+
+## Additional run: Sprint2 US-3 with prerequisite (2026-12-22)
+
+**Scope:** US-3 plus its unimplemented prerequisite US-1. US-3 explicitly depends on the Sprint2 Create screen from US-1; US-2 is independent and already Implemented, so it is out of scope.
+**Pega branch:** `Sprint2-All`, already attached to SCOrch. The user approved using this branch for US-1 and US-3; it remains unmerged.
+**Implementation Git branch:** `implement/BPJP-181091-Sprint2-US-3-with-prereqs`, created from `main` for the prerequisite run.
+
+### Dependencies
+| Story | Needs | Kind | Reason |
+|---|---|---|---|
+| US-1 | – | – | Foundation Create view and custom component; no unimplemented Sprint2 prerequisites. |
+| US-3 | US-1 | Explicit | US-3 changes the left-panel title of the Create screen built by US-1. |
+
+### Order
+| Wave | Stories |
+|---|---|
+| 1 | US-1 |
+| 2 | US-3 |
+
+**Final order:** US-1, US-3.
+
+### Feasibility analysis
+| Story | Verdict | Blocking criteria | Blocker | What would unblock it |
+|---|---|---|---|---|
+| US-1 | Fully implementable | – | The Create view and custom component exist in `Sprint2-All`; the remaining AC6/AC7 checks can be completed in this instance. | – |
+| US-3 | Fully implementable | – | The source frame exists, and the existing custom component can be updated to use a localizable title value. | – |
+
+No blockers found. US-1 is included because its implementation log is still Partially implemented; its outstanding Create-screen checks will be completed before the dependent US-3 title change.
+
+### Completion update (2026-12-22)
+
+US-1 prerequisite work is recorded as Partially implemented: AC1–AC5 are done; AC6's close-control path remains unchecked; full AC7 keyboard-only, screen-reader and contrast verification remains open. Empty click and Ctrl+Enter now show the existing validation messages without creating a case. The user reauthenticated, ran a Car Service case, and confirmed the updated title is reflected.
+
+US-3 is implemented on `Sprint2-All`. The `Create` view's `pyDefaultHeading` and root label use `@L Spa your car`, backed by the `pyCaption Spa your car` Field Value. Full rule readback and the accessible snapshot confirmed the exact title and heading; the rest of the left-panel content remained present. The screen-reader speech itself was not separately exercised.
+
+During a later keyboard traversal the portal displayed a Status Page; reloading redirected to Login Page. The Pega log fetch returned no PegaRULES data, so no server-side cause is confirmed. The DX component PR `sushantbalur/pegacustcomps#16` remains open for team review. `Sprint2-All` stays unmerged. No Sprint2 `TestCases.md` is present in the repo.
