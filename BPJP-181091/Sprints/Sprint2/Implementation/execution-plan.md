@@ -34,3 +34,30 @@ Rerun (2026-12-16): the `Areteans_SushLib` components now resolve in a SCOrch-sc
 ## Run log
 - Branch `Sprint2-All` created. Branch context plan recorded.
 - Component delegated to `dx-component-dev`. Then the Pega view `Create` is switched to the new template in `Sprint2-All`. Result: see [US-1](US-1.md).
+
+## Additional run: Sprint2 US-2 (2026-12-22)
+
+**Scope:** US-2 only, with no unimplemented Sprint2 prerequisites. US-1 is independent: it changes the Car Service Create view and custom component; US-2 changes the ServiceTask data type and the Capture Customer Complaints service-task source.
+
+**Pega branch:** `Sprint2-All`, already on SCOrch. The user approved using it for US-2.
+
+### Dependencies
+| Story | Needs | Kind | Reason |
+|---|---|---|---|
+| US-2 | – | – | No other Sprint2 story creates or changes the ServiceTask record, TaskType property, or list source required by US-2. |
+
+### Order
+| Wave | Stories |
+|---|---|
+| 1 | US-2 |
+
+**Final order:** US-2.
+
+### Feasibility analysis
+| Story | Verdict | Blocking criteria | Blocker | What would unblock it |
+|---|---|---|---|---|
+| US-2 | Fully implementable | – | The local Service Task data object already has the required fields and list page; service charge and estimated duration can use the story's zero defaults. | – |
+
+The first `TaskType` update attempt was denied by the Pega authoring permission gate because no interactive user approval response was available. In the interactive retry, the `TaskType` prompt list was updated on `Sprint2-All` and read back with six values, including `Denting and Painting`. In App Studio, the local `AxLu-SCOrch-Data-ServiceTask` record was added with description `Repair dents and repaint damaged body panels`, TaskType `Denting and Painting`, TaskStatus `Requested`, ServiceCharge `0`, and EstimatedDuration `0`. `D_ServiceTaskList` readback returned six records, including the new record (pyGUID `9a7ea654-48df-4097-a4db-e951dfa2c8ba`).
+
+Deployment packaging was verified from the existing `SCOrch 01.01.01` Product rule: `pyIncludeDataTableInstances=true` for the included application, so local data table instances are included without a Product rule change. AC1, AC2 and AC4 were verified from data-page and rule readbacks. For AC3, a focused Work Portal smoke test created case `C-194074`, selected Denting and Painting in Capture Customer Complaints, submitted, and verified the task on the case's Service tasks tab; the case advanced to Record Inspection Findings. The documented US-2 test cases remain for the team's test cycle after merge. See [US-2](US-2.md).
