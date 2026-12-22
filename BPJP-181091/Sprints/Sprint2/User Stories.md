@@ -4,11 +4,12 @@
 - Written: 2026-12-16
 - Goal: revamp the Create stage of the Car Service case so a Service Representative is guided through picking the vehicle, customer and contact
 
-Create view is a plain two-column form: Vehicle (VIN), Customer and an optional Contact. Sprint2 covers the Create stage only. It replaces that form with the guided screen in the UI frame, without changing the data model or the creation rules.
+Create view is a plain two-column form: Vehicle (VIN), Customer and an optional Contact. Sprint2 covers the Create stage, plus one addition to the Vehicle Intake service task list (US-2). It replaces that form with the guided screen in the UI frame, without changing the data model or the creation rules.
 
 | Story ID | Title | Priority | Area | Builds on |
 |---|---|---|---|---|
 | US-1 | Revamp the Car Service Create screen to the Sprint2 UI frame | Must | Views / UX | Sprint1 US-1, US-7 |
+| US-2 | Offer "Denting and Painting" in the Vehicle Intake service task list | Should | Data / reference data | Sprint0 Vehicle Intake |
 
 **Dependencies:** The `D_CustomerContactList` .
 
@@ -45,3 +46,28 @@ Create view is a plain two-column form: Vehicle (VIN), Customer and an optional 
 - Colours (purple gradient, green progress) come from the frame. If they clash with the application theme, align them with the theme.
 - The frame shows five vehicles, the current sample data. The VIN list must work with a larger table, for example by filtering on the server or showing only the top matches.
 - Out of scope: changes to the Vehicle, Customer or Contact data, the validation and defaulting rules, and the stages after Create.
+
+---
+
+### US-2: Offer "Denting and Painting" in the Vehicle Intake service task list
+**User story:** As a Service Representative, I want "Denting and Painting" in the list of service tasks during Vehicle Intake, so that I can record body work when the customer asks for it.
+
+**Priority:** Should.
+
+**Source:** Business request (2026-12-22). The Vehicle Intake list doesn't include "Denting and Painting" today.
+
+**Pega context:**
+- Car Service (`AxLu-SCOrch-Work-CarService`) › Vehicle Intake stage › step Capture Customer Complaints › view `CaptureCustomerComplaints`, the Service tasks table.
+- The table is a multi-select data reference on `.ServiceTasks`, with its list from `D_ServiceTaskList` (class `AxLu-SCOrch-Data-ServiceTask`, local data, selection key `.pyGUID`).
+- Today the list returns five records: Synthetic oil and filter replacement, Brake pad inspection and replacement, Coolant system flush and refill, Engine air filter cleaning, and Tire rotation and balance. The Task type values in use are Oil change, Washing, Other, Feature add-on and Greasing.
+
+**Acceptance criteria:**
+1. **Given** a Car Service case at Capture Customer Complaints, **when** the Service tasks table loads, **then** it lists a service task named "Denting and Painting", along with the existing tasks.
+2. **Given** the "Denting and Painting" task, **when** it is shown, **then** it has a task description (for example "Repair dents and repaint damaged body panels"), Task type "Denting and Painting" (added to the Task type values if it isn't there), and Task status "Requested", like the other offered tasks.
+3. **Given** a Service Representative selects "Denting and Painting", **when** they submit Capture Customer Complaints, **then** it is saved on the case's Service tasks, and it shows in the case's Service tasks tab.
+4. **Given** the change, **when** it is moved to another environment, **then** the new record travels with the application (in the branch's ruleset or a data instance in the product rule), so it isn't added by hand in each environment.
+
+**Notes:**
+- The service charge and estimated duration for denting and painting aren't defined. Confirm them with the business in refinement; until then they follow the other records' defaults (0).
+- Out of scope: pricing rules, and assigning body-work tasks to a specialist technician.
+
