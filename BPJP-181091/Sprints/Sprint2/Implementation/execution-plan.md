@@ -89,3 +89,11 @@ Deployment packaging was verified from the existing `SCOrch 01.01.01` Product ru
 | US-3 | Fully implementable | – | The source frame exists, and the existing custom component can be updated to use a localizable title value. | – |
 
 No blockers found. US-1 is included because its implementation log is still Partially implemented; its outstanding Create-screen checks will be completed before the dependent US-3 title change.
+
+### Completion update (2026-12-22)
+
+US-1 prerequisite work is recorded as Partially implemented: AC1–AC5 are done; AC6's close-control path remains unchecked; full AC7 keyboard-only, screen-reader and contrast verification remains open. Empty click and Ctrl+Enter now show the existing validation messages without creating a case. The user reauthenticated, ran a Car Service case, and confirmed the updated title is reflected.
+
+US-3 is implemented on `Sprint2-All`. The `Create` view's `pyDefaultHeading` and root label use `@L Spa your car`, backed by the `pyCaption Spa your car` Field Value. Full rule readback and the accessible snapshot confirmed the exact title and heading; the rest of the left-panel content remained present. The screen-reader speech itself was not separately exercised.
+
+During a later keyboard traversal the portal displayed a Status Page; reloading redirected to Login Page. The Pega log fetch returned no PegaRULES data, so no server-side cause is confirmed. The DX component PR `sushantbalur/pegacustcomps#16` remains open for team review. `Sprint2-All` stays unmerged. No Sprint2 `TestCases.md` is present in the repo.
